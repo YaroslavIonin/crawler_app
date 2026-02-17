@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException
 
 from app.repositories import PageRepository
+from app.schemas import PageContent
 
 router = APIRouter(
     prefix="/pages",
@@ -19,3 +20,15 @@ async def list_pages():
         }
         for r in rows
     ]
+
+@router.get("/content", response_model=PageContent)
+async def get_page(url: str):
+    page = await repo.get_by_url(url)
+
+    if not page:
+        raise HTTPException(
+            status_code=404,
+            detail="Page not found",
+        )
+
+    return PageContent(html=page.html)
