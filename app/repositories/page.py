@@ -23,7 +23,9 @@ class PageRepository:
 
     async def get_all_by_filter(
             self,
-            filter_substring: Optional[str] = None
+            filter_substring: Optional[str] = None,
+            limit: int = 50,
+            offset: int = 0,
     ) -> List[tuple[str, str]]:
         async with async_session() as session:
             query = select(Page.url, Page.title)
@@ -33,6 +35,8 @@ class PageRepository:
                     Page.title.ilike(f"%{filter_substring}%") |
                     Page.url.ilike(f"%{filter_substring}%")
                 )
+
+            query = query.limit(limit).offset(offset)
 
             result = await session.execute(query)
             return result.all()

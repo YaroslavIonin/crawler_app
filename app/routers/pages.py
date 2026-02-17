@@ -1,7 +1,8 @@
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Depends
 
 from app.repositories import PageRepository
 from app.schemas import PageContent, PageShort
+from app.dependencies import PaginationParams, pagination_params
 
 router = APIRouter(
     prefix="/pages",
@@ -15,9 +16,14 @@ repo = PageRepository()
     summary="Список страниц в виде их адресов и заголовков с возможностью поиска по обоим полям",
 )
 async def list_pages(
-        substring: str | None = Query(default=None)
+        substring: str | None = Query(default=None),
+        pagination: PaginationParams = Depends(pagination_params),
 ) -> list[PageShort]:
-    rows = await repo.get_all_by_filter(substring)
+    rows = await repo.get_all_by_filter(
+        substring,
+        limit=pagination.limit,
+        offset=pagination.offset,
+    )
     return [
         PageShort(
             url=r[0],
