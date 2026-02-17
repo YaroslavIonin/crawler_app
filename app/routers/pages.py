@@ -1,7 +1,7 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from app.repositories import PageRepository
-from app.schemas import PageContent
+from app.schemas import PageContent, PageShort
 
 router = APIRouter(
     prefix="/pages",
@@ -11,13 +11,15 @@ repo = PageRepository()
 
 
 @router.get("/")
-async def list_pages():
-    rows = await repo.get_all()
+async def list_pages(
+        substring: str | None = Query(default=None)
+) -> list[PageShort]:
+    rows = await repo.get_all_by_filter(substring)
     return [
-        {
-            "url": r[0],
-            "title": r[1],
-        }
+        PageShort(
+            url=r[0],
+            title=r[1],
+        )
         for r in rows
     ]
 

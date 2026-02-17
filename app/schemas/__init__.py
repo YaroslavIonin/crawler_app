@@ -1,2 +1,2 @@
-from .page import PageContent
 from .crawl import CrawlRequest
+from .page import PageContent, PageShort
