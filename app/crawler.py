@@ -3,8 +3,8 @@ import asyncio
 from typing import Set
 from collections import deque
 
-from utils import parse_html
-from repositories import PageRepository
+from app.utils import parse_html
+from app.repositories import PageRepository
 
 
 class Crawler:
