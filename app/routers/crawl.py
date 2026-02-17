@@ -11,7 +11,7 @@ router = APIRouter(
 repo = PageRepository()
 
 
-@router.post("/")
+@router.post("/", summary="Запуск сбора данных произвольных страниц в интернете")
 async def start_crawl(request: CrawlRequest):
     url = str(request.url)
     crawler = Crawler(request.concurrency, repo)

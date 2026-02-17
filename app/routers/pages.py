@@ -10,7 +10,10 @@ router = APIRouter(
 repo = PageRepository()
 
 
-@router.get("/")
+@router.get(
+    "/",
+    summary="Список страниц в виде их адресов и заголовков с возможностью поиска по обоим полям",
+)
 async def list_pages(
         substring: str | None = Query(default=None)
 ) -> list[PageShort]:
@@ -23,7 +26,11 @@ async def list_pages(
         for r in rows
     ]
 
-@router.get("/content", response_model=PageContent)
+@router.get(
+    "/content",
+    response_model=PageContent,
+    summary="Тело конкретной страницы по её адресу",
+)
 async def get_page(url: str):
     page = await repo.get_by_url(url)
 
