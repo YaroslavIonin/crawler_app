@@ -1,8 +1,6 @@
 import asyncio
 from contextlib import asynccontextmanager
 
-from sqlalchemy.exc import OperationalError
-
 from app.db import engine, Base
 
 
@@ -13,7 +11,7 @@ async def lifespan(app):
             async with engine.begin() as conn:
                 await conn.run_sync(Base.metadata.create_all)
             break
-        except OperationalError:
+        except:
             await asyncio.sleep(2)
     yield
 
